@@ -1,6 +1,6 @@
 {
   "name": "guance-windows-native",
-  "version-semver": "0.1.0-alpha.11",
+  "version-semver": "0.1.0-alpha.12",
   "description": "Guance.Windows.Native observability SDK for RUM, distributed tracing, and logging",
   "homepage": "https://github.com/GuanceCloud/datakit-windows-desktop",
   "documentation": "https://github.com/GuanceCloud/datakit-windows-desktop#readme",
@@ -22,6 +22,78 @@
     },
     "electron-bridge": {
       "description": "Deprecated: legacy Electron Full Mode EXE; new consumers should use the npm Windows runtime package"
+    },
+    "qt-adapter": {
+      "description": "Build the Qt Core, Widgets, QML, and Network modules (excluding WebEngine)",
+      "dependencies": [
+        {
+          "name": "guance-windows-native",
+          "default-features": false,
+          "features": [
+            "qt-core",
+            "qt-network",
+            "qt-qml",
+            "qt-widgets"
+          ]
+        }
+      ]
+    },
+    "qt-core": {
+      "description": "Build the Qt Core adapter and manual Qt-style RUM APIs",
+      "dependencies": [
+        "qtbase"
+      ]
+    },
+    "qt-network": {
+      "description": "Add QNetworkAccessManager Resource and Trace instrumentation",
+      "dependencies": [
+        {
+          "name": "guance-windows-native",
+          "default-features": false,
+          "features": [
+            "qt-core"
+          ]
+        }
+      ]
+    },
+    "qt-qml": {
+      "description": "Add Qt Quick/QML instrumentation and the Guance.Windows QML module",
+      "dependencies": [
+        {
+          "name": "guance-windows-native",
+          "default-features": false,
+          "features": [
+            "qt-core"
+          ]
+        },
+        "qtdeclarative"
+      ]
+    },
+    "qt-webengine": {
+      "description": "Add trusted-origin Qt WebEngine Browser RUM and Replay bridging",
+      "dependencies": [
+        {
+          "name": "guance-windows-native",
+          "default-features": false,
+          "features": [
+            "qt-core",
+            "qt-widgets"
+          ]
+        },
+        "qtwebengine"
+      ]
+    },
+    "qt-widgets": {
+      "description": "Add automatic Qt Widgets View, Action, and Replay instrumentation",
+      "dependencies": [
+        {
+          "name": "guance-windows-native",
+          "default-features": false,
+          "features": [
+            "qt-core"
+          ]
+        }
+      ]
     },
     "replay": {
       "description": "Optional same-version Session Replay DLL loaded by the core only when enabled"
